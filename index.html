@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <!-- Meta viewport moderne pour activer un layout responsive sur mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Article long + MainNav</title>
+
+  <!-- Styles séparés (ordre important : nav isolée puis contenu) -->
+  <link rel="stylesheet" href="mainnav.css" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- L'attribut defer évite de bloquer le rendu initial -->
+  <script defer src="mainnav.js"></script>
+</head>
+<body>
+  <!-- Header demandé, à la racine du body -->
+  <header id="mainnav" aria-label="Navigation principale">
+    <!-- aria-label offre une description accessible du bloc de navigation
+    Les attributs ARIA (Accessible Rich Internet Applications) donnent aux lecteurs d’écran et autres outils d’accessibilité des infos que le HTML seul ne fournit pas toujours : rôle d’un élément, état (ouvert, désactivé…), relations entre composants. 
+    -->
+    <div class="mainnav__inner">
+      <div class="mainnav__title" aria-label="Identité">
+        RUSADZE / Elene
+      </div>
+
+      <button
+        class="mainnav__burger"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-controls="mainnav-drawer"
+        aria-expanded="false"
+      >
+        <!-- aria-controls & aria-expanded pilotent l'état du menu burger -->
+        <span class="mainnav__burgerBars" aria-hidden="true">
+          <span class="mainnav__bar"></span>
+          <span class="mainnav__bar"></span>
+          <span class="mainnav__bar"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Overlay + volet -->
+    <!-- data-mainnav-close + hidden servent au pilotage JS & à l'accessibilité -->
+    <div class="mainnav__overlay" data-mainnav-close tabindex="-1" hidden></div>
+
+    <aside
+      id="mainnav-drawer"
+      class="mainnav__drawer"
+      aria-label="Menu"
+      aria-hidden="true"
+      hidden
+    >
+      <!-- L'élément aside moderne héberge le tiroir de navigation -->
+      <div class="mainnav__drawerHeader">
+        <div class="mainnav__drawerTitle">Menu</div>
+        <button class="mainnav__close" type="button" aria-label="Fermer le menu" data-mainnav-close>
+          ✕
+        </button>
+      </div>
+
+      <nav class="mainnav__menu" aria-label="Liens">
+        <a class="mainnav__link" href="index.html">Accueil</a>
+        <a class="mainnav__link" href="index-1.html">Exercice 1</a>
+        <a class="mainnav__link" href="index-2.html">Exercice 2</a>
+        <a class="mainnav__link" href="index-3.html">Exercice 3</a>
+        <a class="mainnav__link" href="index-5.html">Exercice 4</a>
+      </nav>
+
+      <div class="mainnav__drawerFooter">
+        <small>Navigation demo</small>
+      </div>
+    </aside>
+  </header>
+
+  <!-- Contenu principal (article long, multi colonnes desktop, responsive mobile) -->
+  <!-- Élément <main> moderne pour encapsuler le contenu majeur -->
+  <main class="page" id="top">
+    <!-- Article sémantique aidé par aria-label -->
+    <article class="article" aria-label="Article principal">
+      <header class="article__header" id="intro">
+        <h1 class="article__title">Mon parcours : Design des interfaces</h1>
+        <p class="article__chapo">
+          Ce page explique tous les exercices réalisés pendant ce cours.
+        </p>
+      </header>
+
+
+      <!-- Section structurant chaque partie de l'article -->
+      <section class="article__body" aria-label="Texte long">
+        <h2>Exercice I</h2>
+        <p>
+          Capture 1 — Problème rencontré <br>
+          <b>Ce que j’essayais de faire</b> : Ajouter le hyperlien.<br>
+          <b>Ce qui ne fonctionnait pas</b> : Le hyperlien n'apparaît pas sur le page.<br>
+          <b>Ce que je ne comprenais pas</b> : Comment mettre le lien dans une phrase.<br>
+
+        </p>
+
+        <figure class="article__float article__float--right">
+          <img src="ex1cap1.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 1</figcaption>
+        </figure>
+
+        <figure class="article__float article__float--right">
+          <img src="ex1cap2.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 2</figcaption>
+        </figure>
+
+         <p>
+          Capture 2 — Après intervention
+          <b>Ce que j’ai changé </b> : J’ai ajouter href dans la balise a.<br>
+          <b>Ce que cela a amélioré </b>: J’ai mis le lien.<br>
+          <b>Ce qui reste fragile ou incertain</b> : rien.<br>
+
+        </p>
+
+        <figure class="article__float article__float--right">
+          <img src="ex1cap3.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 3</figcaption>
+        </figure>
+        
+        <figure class="article__float article__float--right">
+          <img src="ex1cap4.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 4</figcaption>
+        </figure>
+
+        <p>
+          Capture 3 — Problème rencontré<br>
+          <b>Ce que j’essayais de faire </b>: Ajouter une image modèle. <br>
+          <b>Ce qui ne fonctionnait pas </b>: Je connais comment ajouter une image avec la source.<br>
+
+        </p>
+
+        <p>
+          Capture 4 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : J’ai ajouté la taille d’image.<br>
+          <b>Ce que cela a amélioré </b>: J’ai une template d’image sans rien mettre comme source.<br>
+          <b>Ce qui reste fragile ou incertain</b> : Je peux pas écrire 600 x 400.<br>
+
+        </p>
+
+        <figure class="article__float article__float--right">
+          <img src="ex1cap5.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 5</figcaption>
+        </figure>
+        
+        <figure class="article__float article__float--right">
+          <img src="ex1cap6.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 6</figcaption>
+        </figure>
+
+        <p>
+          Capture 5 — Problème rencontré<br>
+          <b>Ce que j’essayais de faire </b>: Mettre la taille comme montré sur image <br>
+          <b>Ce qui ne fonctionnait pas </b>: Comme j’ai mis img, je pouvais pas la modifier en css et j’ai mis div pour pouvoir la styler.<br>
+
+        </p>
+
+        <p>
+          Capture 6 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : J’ai ajouté padding-top pour déplacer le texte<br>
+          <b>Ce que cela a amélioré </b>: Mon texte apparaît au centre<br>
+          <b>Ce qui reste fragile ou incertain</b> : Je ne connais pas la méthode pour afficher le texte automatiquement au centre.<br>
+        </p>
+
+
+        <h2>Exercice II</h2>
+
+
+        <figure class="article__float article__float--right">
+          <img src="ex2cap1.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 1</figcaption>
+        </figure>
+        
+        <figure class="article__float article__float--right">
+          <img src="ex2cap2.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 2</figcaption>
+        </figure>
+
+        <p>
+          Capture 1 — Problème rencontré <br>
+          <b>Ce que j’essayais de faire</b> : Centrer l'image.<br>
+          <b>Ce qui ne fonctionnait pas</b> :  j’ai fixé les margins en auto, comme montré mais ça marche pas.<br>
+          <b>Ce que je ne comprenais pas</b> : Comment trouver une autre moyen de centrage.<br>
+
+        </p>
+
+        <p>
+          Capture 2 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : J’ai ajouté display:block. <br>
+          <b>Ce que cela a amélioré </b>: Image centré. <br>
+        </p>
+
+
+        <figure class="article__float article__float--right">
+          <img src="ex2cap3.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 3</figcaption>
+        </figure>
+        
+        <figure class="article__float article__float--right">
+          <img src="ex2cap4.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 4</figcaption>
+        </figure>
+
+
+        <p>
+          Capture 3 — Problème rencontré <br>
+          <b>Ce que j’essayais de faire</b> : Texte uniforme, plus long et étroit.<br>
+          <b>Ce qui ne fonctionnait pas</b> : La premier ligne est éloigné du paragraphe, et le texte n’est pas étroit comme imaginé
+.<br>
+          <b>Ce que je ne comprenais pas</b> : Comment mettre le texte en forme.<br>
+
+        </p>
+
+        <p>
+          Capture 4 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : J’ai ajouté les paddings sur les côtés et diminué la largeur. <br>
+          <b>Ce que cela a amélioré </b>: Texte étroite. <br>
+          <b>Ce qui reste fragile ou incertain</b> : La première ligne éloigné ( j’ai essayé d’enlever ses margins ou paddings et ça marche pas).<br>
+
+        </p>
+
+        <h2>Exercice III</h2>
+
+        <figure class="article__float article__float--right">
+          <img src="ex3cap1.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 1</figcaption>
+        </figure>
+        
+        <figure class="article__float article__float--right">
+          <img src="ex3cap2.png" alt="Illustration" loading="lazy" />
+          <figcaption>Capture 2</figcaption>
+        </figure>
+
+
+        <p>
+          Capture 1 — Problème rencontré <br>
+          <b>Ce que j’essayais de faire</b> : Ajouter une ligne au dessous les titres.<br>
+          <b>Ce qui ne fonctionnait pas</b> : j’ai souligné en css, mais il n’y a pas de lignes comme montré .<br>
+          <b>Ce que je ne comprenais pas</b> : Comment ajouter les lignes.<br>
+
+        </p>
+
+        <p>
+          Capture 2 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : Quand on diminue la taille de fenêtre, les blocs se mettent horizontalement.<br>
+          <b>Ce que cela a amélioré </b>:Les blocs restent bloqués à ce taille et ils bougent pas plus.<br>
+          <b>Ce qui reste fragile ou incertain</b> : J’ai ajouté quelques codes pour que la manipulation soit flexible et adaptée, mais certaines choses comme ça restent bloqués. .<br>
+        </p>
+
+
+
+
+        <h2>Exercice IV</h2>
+
+        <!-- aria-label précise le rôle de la galerie -->
+        <div class="article__gallery" aria-label="Galerie d'images">
+          <figure class="article__card">
+            <img src="ex4cap1.png" alt="Image 1" loading="lazy" />
+            <figcaption>Capture 1</figcaption>
+          </figure>
+          <figure class="article__card">
+            <img src="ex4cap2.png" alt="Image 2" loading="lazy" />
+            <figcaption>Capture 2</figcaption>
+          </figure>
+          <figure class="article__card">
+            <img src="ex4cap3.png" alt="Image 3" loading="lazy" />
+            <figcaption>Capture 3</figcaption>
+          </figure>
+          <figure class="article__card">
+            <img src="ex4cap4.png" alt="Image 4" loading="lazy" />
+            <figcaption>Capture 4</figcaption>
+          </figure>
+          <figure class="article__card">
+            <img src="ex4cap5.png" alt="Image 3" loading="lazy" />
+            <figcaption>Capture 5</figcaption>
+          </figure>
+          <figure class="article__card">
+            <img src="ex4cap6.png" alt="Image 4" loading="lazy" />
+            <figcaption>Capture 6</figcaption>
+          </figure>
+        </div>
+
+        <p>
+          Capture 1 — Problème rencontré <br>
+          <b>Ce que j’essayais de faire</b> : Mettre la formulaire qui fonctionne bien avec ces libellés et mettre une espace pour la message.<br>
+          <b>Ce qui ne fonctionnait pas</b> : Je dois corriger input>, je pense j’ai pas assez des codes définis.<br>
+          <b>Ce que je ne comprenais pas</b> : Quoi mettre pour que ça fonctionne bien.<br>
+
+        </p>
+
+        <p>
+          Capture 2 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : J’ai ajouté placeholders et changé le type de chaque bloc.<br>
+          <b>Ce que cela a amélioré </b>:Code correct, on vois les libellés et le bloc de message fonctionne.<br>
+        </p>
+
+        <p>
+          Capture 3 — Problème rencontré <br>
+          <b>Ce que j’essayais de faire</b> : Centrer tout et mettre la formulaire entre les bordures.<br>
+          <b>Ce qui ne fonctionnait pas</b> : les balises border> ne marchent pas, les textes et les blocs sont mal positionnés.<br>
+          <b>Ce que je ne comprenais pas</b> :  Où est mon erreur.<br>
+
+        </p>
+
+        <p>
+          Capture 4 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : J’ai ajouté {border 1px solid couleur} pour que ça soit visible, j’ai aussi changé les noms des blocs, comme fieldset et label.<br>
+          <b>Ce que cela a amélioré </b>: les formulaires dans une boite et chaque boîte a une libellé sur la bordure.<br>
+          <b>Ce qui reste fragile ou incertain</b> : comment centrer les boutons.<br>
+        </p>
+
+        <p>
+          Capture 5 — Problème rencontré <br>
+          <b>Ce que j’essayais de faire</b> : Centrer  les boutons et aligner les coordonnées
+<br>
+          <b>Ce qui ne fonctionnait pas</b> : les boutons se centrent pas et j’arrive pas à contrôler les blocs des coordonnées<br>
+        </p>
+
+        <p>
+          Capture 6 — Après intervention<br>
+          <b>Ce que j’ai changé</b> : J’ai ajouté des div pour mettre les boutons.<br>
+          <b>Ce que cela a amélioré </b>:J’ai tagué le div et ajouté justify-content pour centrer.<br>
+        </p>
+
+      
+      </section>
+
+      <footer class="article__footer">
+        <a class="article__backTop" href="#top">Retour en haut</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
